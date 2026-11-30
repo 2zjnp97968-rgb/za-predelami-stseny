@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>За пределами сцены — карьерный навигатор</title>
+<style>
+:root{--wine:#702d43;--wine2:#8c4058;--cream:#f8f5f1;--paper:#fffdfa;--ink:#282326;--muted:#756c70;--line:#e8dfe1;--rose:#ead8dc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+header{position:sticky;top:0;z-index:10;background:rgba(248,245,241,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-family:Georgia,serif;font-size:19px;color:var(--wine);font-weight:bold}.navlinks{display:flex;gap:18px;flex-wrap:wrap}.navlinks a{font-size:13px;color:var(--ink);text-decoration:none}.navlinks a:hover{color:var(--wine)}
+.hero{background:linear-gradient(115deg,rgba(36,22,29,.88),rgba(112,45,67,.67)),url('https://images.unsplash.com/photo-1504609813442-a8924e83f76e?auto=format&fit=crop&w=1800&q=85') center/cover;min-height:510px;color:white;display:flex;align-items:center}.hero-inner{max-width:1120px;margin:auto;padding:80px 22px;width:100%}.eyebrow{text-transform:uppercase;letter-spacing:3px;font-size:11px;color:#f0dfe3}.hero h1{font:clamp(42px,7vw,76px)/1.04 Georgia,serif;max-width:750px;margin:18px 0}.hero p{max-width:570px;color:#f3e9eb;font-size:17px}.btn{display:inline-block;border:0;border-radius:3px;background:var(--wine);color:white;padding:12px 19px;text-decoration:none;cursor:pointer;font-weight:bold;font-size:14px}.btn:hover{background:var(--wine2)}.btn.light{background:#fff;color:var(--wine);margin-top:12px}
+section{max-width:1120px;margin:auto;padding:72px 22px}.section-head{max-width:700px;margin-bottom:28px}.kicker{color:var(--wine);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:bold}.section-head h2{font:clamp(30px,4vw,44px)/1.15 Georgia,serif;margin:9px 0 12px}.section-head p{color:var(--muted);margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-30px;position:relative}.stat{background:var(--paper);padding:22px;border:1px solid var(--line);box-shadow:0 8px 24px #34232a0b}.stat strong{display:block;font:28px Georgia,serif;color:var(--wine)}.stat span{font-size:13px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--paper);border:1px solid var(--line);padding:22px;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #34232a10}.card .symbol{font-size:25px}.card h3{font:22px Georgia,serif;margin:9px 0 7px;color:var(--wine)}.card p{font-size:14px;color:var(--muted);margin:0 0 12px}.tag{display:inline-block;font-size:11px;padding:4px 8px;background:#f1e7e9;color:var(--wine);margin:3px 3px 0 0}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.toolbar input,.toolbar select,.quiz select{padding:11px 12px;border:1px solid var(--line);background:white;border-radius:3px;font:inherit;min-width:180px}.toolbar input{flex:1}
+.skills{background:#f0e7e8}.skills-inner{max-width:1120px;margin:auto;padding:72px 22px}.skillgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.skill{background:#fffdfa;padding:17px;border-left:3px solid var(--wine)}.skill b{display:block;color:var(--wine);margin-bottom:3px}.skill span{font-size:13px;color:var(--muted)}
+.route{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}.steps{counter-reset:step}.step{position:relative;padding:0 0 23px 48px;border-left:1px solid #d8c3c9;margin-left:15px}.step:before{counter-increment:step;content:counter(step);position:absolute;left:-16px;top:0;background:var(--wine);color:white;border-radius:50%;width:31px;height:31px;display:grid;place-items:center;font-size:13px}.step h3{font:20px Georgia,serif;margin:0 0 4px}.step p{margin:0;color:var(--muted);font-size:14px}
+.quiz{background:var(--paper);border:1px solid var(--line);padding:25px}.quiz label{display:block;font-size:13px;font-weight:bold;margin:15px 0 6px}.quiz select{width:100%}.result{margin-top:18px;padding:16px;background:#f3e9eb;border-left:3px solid var(--wine);display:none}.result h3{font:21px Georgia,serif;color:var(--wine);margin:0 0 5px}.result p{font-size:14px;margin:0}
+.note{background:var(--wine);color:white;padding:28px 30px;margin-top:26px}.note h3{font:25px Georgia,serif;margin:0 0 7px}.note p{margin:0;color:#f2e6e9;font-size:14px}
+footer{background:#2c2227;color:#eee3e6;padding:34px 22px;text-align:center;font-size:13px}footer strong{font:20px Georgia,serif;display:block;margin-bottom:7px}
+.empty{color:var(--muted);padding:20px;background:white;border:1px dashed var(--line);display:none}
+@media(max-width:760px){.nav{align-items:flex-start;flex-direction:column}.navlinks{gap:12px}.hero{min-height:460px}.stats,.cards{grid-template-columns:1fr}.route{grid-template-columns:1fr}.skillgrid{grid-template-columns:1fr}section{padding:55px 18px}.hero-inner{padding:65px 18px}}
+</style>
+</head>
+<body>
+<header><nav class="nav">
+  <div class="brand">За пределами сцены</div>
+  <div class="navlinks">
+    <a href="#about">О проекте</a><a href="#professions">Профессии</a><a href="#skills">Навыки</a><a href="#route">Маршрут</a><a href="#quiz">Тест</a>
+  </div>
+</nav></header>
+
+<main>
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Карьерный навигатор для артистов балета</div>
+    <h1>Жизнь артиста<br>не заканчивается сценой</h1>
+    <p>Профессиональный балет формирует знания, дисциплину и уникальные навыки. Этот навигатор поможет увидеть, как применить их в новых сферах деятельности.</p>
+    <a class="btn light" href="#professions">Найти свой путь</a>
+  </div>
+</div>
+
+<section id="about" style="padding-bottom:55px">
+  <div class="section-head"><div class="kicker">О проекте</div><h2>Новый этап — новые возможности</h2>
+  <p>Завершение исполнительской карьеры может стать началом другого профессионального пути. Цель навигатора — собрать варианты развития и показать, какие компетенции артиста балета востребованы за пределами сцены.</p></div>
+  <div class="stats">
+    <div class="stat"><strong>8+</strong><span>вариантов профессионального развития</span></div>
+    <div class="stat"><strong>5</strong><span>этапов построения карьерного маршрута</span></div>
+    <div class="stat"><strong>1</strong><span>цель — помочь увидеть перспективы</span></div>
+  </div>
+</section>
+
+<section id="professions">
+  <div class="section-head"><div class="kicker">Каталог направлений</div><h2>Куда можно направить свой опыт?</h2><p>Изучи профессии, связанные с танцем, образованием, искусством и организацией творческих проектов.</p></div>
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Поиск профессии…">
+    <select id="category"><option value="all">Все направления</option><option value="сцена">Сцена и постановка</option><option value="образование">Образование</option><option value="организация">Организация и медиа</option></select>
+  </div>
+  <div class="cards" id="professionCards">
+    <article class="card" data-category="сцена"><div class="symbol">✧</div><h3>Балетмейстер</h3><p>Создаёт хореографические композиции, спектакли и танцевальные номера, работая с движением, музыкой и драматургией.</p><span class="tag">Сцена и постановка</span><span class="tag">Творчество</span></article>
+    <article class="card" data-category="образование"><div class="symbol">✧</div><h3>Педагог балета</h3><p>Обучает классическому танцу, помогает ученикам развивать технику, музыкальность и сценическую культуру.</p><span class="tag">Образование</span><span class="tag">Передача опыта</span></article>
+    <article class="card" data-category="сцена"><div class="symbol">✧</div><h3>Репетитор</h3><p>Готовит артистов к спектаклям, помогает разбирать партии, уточнять детали исполнения и сохранять замысел постановки.</p><span class="tag">Сцена и постановка</span><span class="tag">Работа с артистами</span></article>
+    <article class="card" data-category="образование"><div class="symbol">✧</div><h3>Методист</h3><p>Разрабатывает учебные программы, методические материалы и систему занятий для хореографических школ.</p><span class="tag">Образование</span><span class="tag">Методика</span></article>
+    <article class="card" data-category="организация"><div class="symbol">✧</div><h3>Театральный менеджер</h3><p>Участвует в организации работы театра, координации проектов, репетиций, мероприятий и взаимодействия команд.</p><span class="tag">Организация и медиа</span><span class="tag">Менеджмент</span></article>
+    <article class="card" data-category="организация"><div class="symbol">✧</div><h3>Продюсер творческих проектов</h3><p>Планирует и сопровождает творческие проекты: от идеи и команды до продвижения и реализации.</p><span class="tag">Организация и медиа</span><span class="tag">Продюсирование</span></article>
+    <article class="card" data-category="организация"><div class="symbol">✧</div><h3>Балетный критик</h3><p>Анализирует спектакли, постановки и исполнительское мастерство, готовит рецензии и материалы об искусстве танца.</p><span class="tag">Организация и медиа</span><span class="tag">Журналистика</span></article>
+    <article class="card" data-category="сцена"><div class="symbol">✧</div><h3>Хореограф-постановщик</h3><p>Создаёт танцевальные номера для театра, концертов, конкурсов, кино и других сценических форматов.</p><span class="tag">Сцена и постановка</span><span class="tag">Постановка</span></article>
+    <article class="card" data-category="организация"><div class="symbol">✧</div><h3>Координатор культурных событий</h3><p>Организует фестивали, конкурсы, мастер-классы и образовательные мероприятия в сфере искусства.</p><span class="tag">Организация и медиа</span><span class="tag">События</span></article>
+  </div>
+  <div class="empty" id="empty">По вашему запросу ничего не найдено. Попробуйте изменить поиск.</div>
+</section>
+
+<div class="skills" id="skills"><div class="skills-inner">
+  <div class="section-head"><div class="kicker">Компетенции артиста</div><h2>Навыки, которые остаются с тобой</h2><p>Балетная подготовка развивает качества, применимые в разных профессиональных областях.</p></div>
+  <div class="skillgrid">
+    <div class="skill"><b>Дисциплина и ответственность</b><span>Помогают планировать работу, соблюдать сроки и доводить задачи до результата.</span></div>
+    <div class="skill"><b>Работа в команде</b><span>Важна в театре, педагогике, постановочной и организационной деятельности.</span></div>
+    <div class="skill"><b>Музыкальность и чувство ритма</b><span>Полезны в хореографии, преподавании и создании сценических проектов.</span></div>
+    <div class="skill"><b>Сценический опыт</b><span>Развивает уверенность, выразительность и понимание устройства выступлений.</span></div>
+    <div class="skill"><b>Внимание к деталям</b><span>Помогает анализировать движения, корректировать работу и контролировать качество.</span></div>
+    <div class="skill"><b>Адаптивность</b><span>Позволяет осваивать новые задачи, форматы работы и профессиональные инструменты.</span></div>
+  </div>
+</div></div>
+
+<section id="route">
+  <div class="section-head"><div class="kicker">План действий</div><h2>Как построить новый карьерный маршрут</h2><p>Переход в другую сферу — это последовательный процесс. Необязательно принимать все решения сразу.</p></div>
+  <div class="route">
+    <div class="steps">
+      <div class="step"><h3>Оценить свой опыт</h3><p>Выписать профессиональные навыки, достижения, интересы и задачи, которые нравятся.</p></div>
+      <div class="step"><h3>Изучить направления</h3><p>Сравнить профессии, требования к специалистам и реальные условия работы.</p></div>
+      <div class="step"><h3>Определить дефицит знаний</h3><p>Понять, какие компетенции уже есть, а чему необходимо дополнительно обучиться.</p></div>
+      <div class="step"><h3>Выбрать обучение и практику</h3><p>Рассмотреть курсы, дополнительное образование, стажировки и участие в проектах.</p></div>
+      <div class="step"><h3>Составить план перехода</h3><p>Поставить конкретные цели и постепенно получить первый опыт в выбранной сфере.</p></div>
+    </div>
+    <div class="quiz" id="quiz">
+      <div class="kicker">Интерактивный помощник</div><h2 style="font:30px Georgia,serif;margin:7px 0 5px">Какая сфера тебе ближе?</h2>
+      <p style="font-size:14px;color:var(--muted);margin-top:0">Ответь на три вопроса — навигатор предложит направление для дальнейшего изучения.</p>
+      <label for="interest">Что тебе интереснее всего?</label>
+      <select id="interest"><option value="stage">Создавать танцы и спектакли</option><option value="teach">Обучать и помогать другим</option><option value="organize">Организовывать проекты и события</option><option value="write">Писать и анализировать искусство</option></select>
+      <label for="strength">Какая твоя сильная сторона?</label>
+      <select id="strength"><option value="creative">Креативность и воображение</option><option value="people">Умение объяснять и взаимодействовать</option><option value="plan">Организованность и планирование</option><option value="analysis">Аналитическое мышление</option></select>
+      <label for="format">Какой формат работы тебе ближе?</label>
+      <select id="format"><option value="team">В команде и в творческой среде</option><option value="students">С учениками или артистами</option><option value="projects">Над отдельными проектами</option><option value="text">Самостоятельно, с текстами и исследованиями</option></select>
+      <button class="btn" style="margin-top:18px;width:100%" onclick="showResult()">Получить рекомендацию</button>
+      <div class="result" id="result" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="note"><h3>Важно помнить</h3><p>Карьерный навигатор носит информационный характер. Он помогает рассмотреть возможные направления, но не заменяет профориентационную консультацию, изучение требований работодателей и проверку образовательных программ.</p></div>
+</section>
+
+<section id="education" style="padding-top:0">
+  <div class="section-head"><div class="kicker">Следующий шаг</div><h2>Где искать возможности для обучения?</h2><p>Перед выбором программы проверь её содержание, требования к поступлению, формат и документы об окончании. Для разных профессий могут потребоваться профильное образование, переподготовка или практический опыт.</p></div>
+  <div class="cards">
+    <div class="card"><div class="symbol">01</div><h3>Профильное образование</h3><p>Колледжи и вузы в области хореографического искусства, педагогики, театрального дела и культуры.</p></div>
+    <div class="card"><div class="symbol">02</div><h3>Дополнительное обучение</h3><p>Курсы и программы повышения квалификации по педагогике, менеджменту, методике и работе с проектами.</p></div>
+    <div class="card"><div class="symbol">03</div><h3>Практический опыт</h3><p>Участие в постановках, помощь в организации мероприятий, ассистирование педагогам и стажировки.</p></div>
+  </div>
+</section>
+</main>
+<footer><strong>За пределами сцены</strong>Карьерный навигатор для артистов балета<br><span style="opacity:.7">Учебный индивидуальный проект · 2026</span></footer>
+
+<script>
+const searchInput=document.getElementById('search');
+const categorySelect=document.getElementById('category');
+function filterCards(){
+  const q=searchInput.value.toLowerCase().trim(), cat=categorySelect.value;
+  let visible=0;
+  document.querySelectorAll('#professionCards .card').forEach(card=>{
+    const matchText=card.innerText.toLowerCase().includes(q);
+    const matchCat=cat==='all'||card.dataset.category===cat;
+    card.style.display=matchText&&matchCat?'block':'none';
+    if(matchText&&matchCat)visible++;
+  });
+  document.getElementById('empty').style.display=visible?'none':'block';
+}
+searchInput.addEventListener('input',filterCards);
+categorySelect.addEventListener('change',filterCards);
+function showResult(){
+  const i=document.getElementById('interest').value;
+  const s=document.getElementById('strength').value;
+  const f=document.getElementById('format').value;
+  let title='Педагог балета', desc='Рассмотри педагогическую деятельность: преподавание классического танца, развитие учеников и передача профессионального опыта.';
+  if(i==='stage'){title='Балетмейстер или хореограф-постановщик';desc='Тебе может подойти создание хореографических композиций и сценических проектов. Изучи основы композиции, драматургии и постановочной работы.';}
+  if(i==='teach'||s==='people'||f==='students'){title='Педагог балета или репетитор';desc='Обрати внимание на преподавание и репетиционную работу. Полезно изучить педагогику, методику преподавания и возрастную психологию.';}
+  if(i==='organize'||s==='plan'||f==='projects'){title='Театральный менеджер или продюсер';desc='Возможно, тебе будет интересно организовывать творческие проекты. Изучи основы проектного управления, коммуникации и культурного менеджмента.';}
+  if(i==='write'||s==='analysis'||f==='text'){title='Балетный критик или автор материалов об искусстве';desc='Рассмотри журналистику и искусствоведение: анализ спектаклей, написание рецензий и исследование истории балета.';}
+  const el=document.getElementById('result');
+  el.innerHTML='<h3>'+title+'</h3><p>'+desc+'</p><p style="margin-top:9px"><b>Следующий шаг:</b> найди 2–3 образовательные программы и сравни их требования.</p>';
+  el.style.display='block';
+}
+</script>
+</body>
+</html>
